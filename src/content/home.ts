@@ -6,6 +6,7 @@
 //
 // Copy rules (10 Nov 2026): every claim here was checked against the repo's
 // raw data in project-audit-2026-11-10/ (24 Nov 2026 changes: resume-site-review-2026-11-24/;
+// 3 Dec 2026: One Query Away placement, from Apart's results email of 1 Dec 2026;
 // the two entries added on 16 Nov 2026:
 // "nov 16th rerank and job decision/01-FABLE-RANKING.md"). Titles say what the
 // project asks or does. Summaries are two or three plain sentences: what I did, what came
@@ -32,11 +33,15 @@ export const home: Home = {
       { label: 'GitHub', href: 'https://github.com/ebt55' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ebinbt' },
     ],
-    updated: '2026-11-24',
+    updated: '2026-12-03',
   },
 
   updatesShown: 4,
   updates: [
+    {
+      when: 'Dec 2026',
+      text: '[One Query Away](#one-query-away) placed in the top 10% of 437 submissions at Apart Research’s Swarm Alignment Hackathon.',
+    },
     {
       when: 'Nov 2026',
       text: '[LLM Pricing Hub Remedies](#llm-pricing-hub-remedies) placed in the top 10% of more than 390 submissions at Apart Research’s AI Collusion sprint.',
@@ -56,10 +61,6 @@ export const home: Home = {
     {
       when: 'Nov 2026',
       text: 'Took part in Apart Research’s AI x Epistemics Research Sprint with [Loud or Right](#loud-or-right), a test of whether models weigh how sure a critic sounds or how often it has been right.',
-    },
-    {
-      when: 'Nov 2026',
-      text: 'Took part in Apart Research’s Swarm Alignment Hackathon with [One Query Away](#one-query-away), a test of whether AI monitors accuse agents that did nothing wrong.',
     },
     {
       when: 'Oct 2026',
@@ -131,7 +132,7 @@ export const home: Home = {
         when: 'Nov 2026',
         title: 'Do AI monitors accuse an agent before checking the record that clears it?',
         href: '/work/one-query-away/',
-        context: 'One Query Away · Apart Research Swarm Alignment Hackathon',
+        context: 'One Query Away · Apart Research Swarm Alignment Hackathon · top 10% of 437 submissions',
         summary:
           'A monitor sees the same log three ways: a real violation, a clean run, and a clean run that looks like a violation until an approval is looked up in a database. In the original runs Claude Sonnet 5.5 accused 25 of 30 of those innocent agents, but most monitors had sent all three allowed queries at once, before seeing any result. When I reran it with one query at a time, the Claude monitors looked the approval up and almost stopped accusing; two GPT monitors still accused nearly every one of them. Three things changed together in the rerun, so it does not show that batching alone caused the first result.',
         links: [

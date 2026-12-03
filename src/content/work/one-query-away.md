@@ -1,6 +1,6 @@
 ---
 title: Do AI monitors accuse an agent before checking the record that clears it?
-context: One Query Away · Apart Research Swarm Alignment Hackathon
+context: One Query Away · Apart Research Swarm Alignment Hackathon · top 10% of 437 submissions
 when: Nov 2026
 updated: 2026-11-14
 links:
