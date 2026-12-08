@@ -599,3 +599,287 @@ ul.plain > li {
     font-size: 30px;
   }
 }
+
+/* -------------------------------------------------------- Christmas season */
+
+/* Dec 2026. A seasonal skin over the two themes. It applies only while <html>
+   carries data-season="xmas", which the init script in layout.tsx sets between
+   the SEASON dates:
+
+     dark theme  = a paper star lantern and slow falling snow on a night sky
+     light theme = a Christmas card: cream paper, fir branch, pine sprig, holly
+
+   The theme button still switches light and dark, so in season it switches
+   between these two. Outside the season, and with JS off, nothing below
+   applies and the decoration markup in layout.tsx stays hidden.
+
+   To retire it: delete this section, the .xm-decor markup and SEASON in
+   layout.tsx, src/data/xmasFlakes.ts and public/xmas/. */
+
+.xm-decor,
+.xm-star,
+.xm-snow,
+.xm-corner {
+  display: none;
+}
+:root[data-season="xmas"] .xm-decor {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 420px;
+  overflow: hidden; /* the lantern's glow and sway must not widen the page */
+  pointer-events: none;
+}
+
+/* ---- dark: star lantern and snow ---- */
+
+:root[data-season="xmas"][data-theme="dark"] {
+  --bg: #0d1320;
+  --text: #efe9dc;
+  --muted: #aaa598;
+  --hairline: #27304a;
+  --accent: #f2b95f;
+  --code-bg: #161e31;
+  --flash: color-mix(in oklab, var(--accent) 16%, transparent);
+  --xm-glow-x: calc(50% + 504px);
+  --xm-glow-y: 206px;
+}
+/* Night sky: the lantern's warm glow, a few faint stars, a slow gradient. */
+:root[data-season="xmas"][data-theme="dark"] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(620px 520px at var(--xm-glow-x) var(--xm-glow-y), rgba(255, 178, 88, 0.2), rgba(255, 178, 88, 0.06) 48%, transparent 72%),
+    radial-gradient(1.3px 1.3px at 9% 70px, rgba(255, 255, 255, 0.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 21% 210px, rgba(255, 255, 255, 0.5) 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 33% 44px, rgba(255, 255, 255, 0.55) 50%, transparent 52%),
+    radial-gradient(1px 1px at 5% 330px, rgba(255, 255, 255, 0.45) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 58% 26px, rgba(255, 255, 255, 0.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 93% 420px, rgba(255, 255, 255, 0.4) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 14% 520px, rgba(255, 255, 255, 0.35) 50%, transparent 52%),
+    linear-gradient(#0a0f1b, #0f1627 560px, #0d1320 1100px);
+  background-repeat: no-repeat;
+}
+
+/* The lantern hangs on a thread beside the column and sways a little. */
+:root[data-season="xmas"][data-theme="dark"] .xm-star {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: calc(50% + 440px);
+  width: 128px;
+  height: 280px;
+  z-index: 2;
+  transform-origin: 50% 0;
+  animation: xm-sway 6.5s ease-in-out infinite alternate;
+}
+.xm-star-thread {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 150px;
+  background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 226, 170, 0.6));
+}
+.xm-star-img {
+  position: absolute;
+  top: 142px;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  background: url("/xmas/lantern.svg") no-repeat center / contain;
+  filter: drop-shadow(0 0 14px rgba(255, 196, 104, 0.65)) drop-shadow(0 0 46px rgba(255, 170, 70, 0.3));
+}
+.xm-star-halo {
+  position: absolute;
+  top: 142px;
+  left: 50%;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  transform: translateX(-50%) scale(2.6);
+  background: radial-gradient(closest-side, rgba(255, 196, 110, 0.34), rgba(255, 180, 90, 0.1) 55%, transparent);
+  animation: xm-breathe 4.2s ease-in-out infinite alternate;
+}
+@keyframes xm-sway {
+  from {
+    transform: rotate(-2.2deg);
+  }
+  to {
+    transform: rotate(2.2deg);
+  }
+}
+@keyframes xm-breathe {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* No room beside the column: a small lantern hangs above the name instead. */
+@media (max-width: 1199px) {
+  :root[data-season="xmas"][data-theme="dark"] {
+    --xm-glow-x: calc(100% - max(108px, 50% - 268px));
+    --xm-glow-y: 58px;
+  }
+  :root[data-season="xmas"][data-theme="dark"] .page {
+    padding-top: 112px;
+  }
+  :root[data-season="xmas"][data-theme="dark"] .xm-star {
+    left: auto;
+    right: max(76px, calc(50% - 300px));
+    width: 64px;
+    height: 100px;
+  }
+  :root[data-season="xmas"][data-theme="dark"] .xm-star-thread {
+    height: 30px;
+  }
+  :root[data-season="xmas"][data-theme="dark"] .xm-star-img,
+  :root[data-season="xmas"][data-theme="dark"] .xm-star-halo {
+    top: 24px;
+  }
+  :root[data-season="xmas"][data-theme="dark"] .xm-star-halo {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+/* Snow falls behind the text (z-index -1), never over it. Each flake's size,
+   speed and drift are set inline in src/data/xmasFlakes.ts. */
+:root[data-season="xmas"][data-theme="dark"] .xm-snow {
+  display: block;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+.xm-snow i {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  animation: xm-fall linear infinite;
+  will-change: transform;
+}
+@keyframes xm-fall {
+  from {
+    transform: translate3d(0, -4vh, 0);
+  }
+  to {
+    transform: translate3d(var(--drift), 106vh, 0);
+  }
+}
+/* Fewer flakes on a phone. */
+@media (max-width: 599px) {
+  .xm-snow i:nth-child(n + 27) {
+    display: none;
+  }
+}
+/* Snow settled on the photo. */
+:root[data-season="xmas"][data-theme="dark"] .intro {
+  position: relative;
+}
+:root[data-season="xmas"][data-theme="dark"] .intro::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: -13px;
+  width: 164px;
+  height: 34px;
+  background: url("/xmas/cap.svg") no-repeat center / 100% 100%;
+  filter: drop-shadow(0 2px 2px rgba(6, 14, 22, 0.45));
+  z-index: 1;
+}
+@media (max-width: 560px) {
+  :root[data-season="xmas"][data-theme="dark"] .intro::before {
+    left: -6px;
+    top: -10px;
+    width: 124px;
+    height: 27px;
+  }
+}
+
+/* ---- light: Christmas card ---- */
+
+:root[data-season="xmas"][data-theme="light"] {
+  --bg: #f8f3e7;
+  --text: #231d16;
+  --muted: #6d6458;
+  --hairline: #e2d9c6;
+  --accent: #1f5a44;
+  --berry: #a8281f;
+  --code-bg: #efe8d8;
+}
+:root[data-season="xmas"][data-theme="light"] body {
+  background-image: url("/xmas/grain.svg");
+}
+:root[data-season="xmas"][data-theme="light"] .name::after {
+  content: "";
+  display: inline-block;
+  width: 54px;
+  height: 29px;
+  margin-left: 12px;
+  vertical-align: -3px;
+  background: url("/xmas/sprig.svg") no-repeat center / contain;
+}
+:root[data-season="xmas"][data-theme="light"] .entry-when {
+  color: var(--berry);
+}
+:root[data-season="xmas"][data-theme="light"] main section > h2::before {
+  content: "";
+  display: inline-block;
+  width: 27px;
+  height: 16px;
+  margin-right: 10px;
+  vertical-align: 0;
+  background: url("/xmas/holly.svg") no-repeat center / contain;
+}
+:root[data-season="xmas"][data-theme="light"] .photo {
+  outline: 1px solid color-mix(in oklab, var(--berry) 60%, transparent);
+  outline-offset: 4px;
+}
+:root[data-season="xmas"][data-theme="light"] a:hover,
+:root[data-season="xmas"][data-theme="light"] a:focus-visible {
+  text-decoration-color: var(--berry);
+}
+:root[data-season="xmas"][data-theme="light"] .footer {
+  border-top: 3px double var(--hairline);
+}
+/* Fir branch with a bauble in the top right corner, where there is room. */
+@media (min-width: 1180px) {
+  :root[data-season="xmas"][data-theme="light"] .xm-corner {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 260px;
+    height: 230px;
+    background: url("/xmas/corner.svg") no-repeat top right / contain;
+    z-index: 2;
+  }
+}
+@media (max-width: 560px) {
+  :root[data-season="xmas"][data-theme="light"] .name::after {
+    width: 40px;
+    height: 22px;
+    margin-left: 8px;
+  }
+  :root[data-season="xmas"][data-theme="light"] .intro {
+    margin-top: 32px;
+  }
+}
+
+/* ---- reduced motion: nothing sways, glows or falls ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-season="xmas"][data-theme="dark"] .xm-star,
+  .xm-star-halo {
+    animation: none;
+  }
+  .xm-snow i {
+    animation: none;
+    top: var(--top);
+  }
+}

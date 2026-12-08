@@ -8,6 +8,7 @@ import '@fontsource-variable/newsreader/opsz.css';
 
 import Footer from '@/components/Footer';
 import { site } from '@/data/site';
+import { xmasFlakes } from '@/data/xmasFlakes';
 
 import './globals.css';
 
@@ -47,8 +48,17 @@ export const viewport: Viewport = {
  * This script runs before first paint, so there is no flash: it applies a
  * stored choice, or pins the system theme, as `data-theme` on <html>, and
  * adds `js` so the toggle button shows.
+ *
+ * Christmas skin (Dec 2026): between the SEASON dates the same script also sets
+ * `data-season="xmas"`, which turns on the "Christmas season" section of
+ * globals.css. Light is then the Christmas card and dark is the star lantern
+ * with snow; the plain themes come back by themselves on the end date. Dates
+ * are [year, month (0 = January), day] in the visitor's own time zone: on from
+ * the start of `from`, off from the start of `until`.
  */
-const themeInit = `(function(){var r=document.documentElement,s=null;r.classList.add('js');try{s=localStorage.getItem('theme')}catch(e){}var t=s==='dark'||s==='light'?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);r.style.colorScheme=t;})();`;
+const SEASON = { from: [2026, 11, 1], until: [2027, 0, 7] };
+
+const themeInit = `(function(){var r=document.documentElement,s=null;r.classList.add('js');try{s=localStorage.getItem('theme')}catch(e){}var t=s==='dark'||s==='light'?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);r.style.colorScheme=t;try{var d=new Date();if(d>=new Date(${SEASON.from.join(',')})&&d<new Date(${SEASON.until.join(',')}))r.setAttribute('data-season','xmas')}catch(e){}})();`;
 
 /**
  * After the page: wires the toggle (and persists the choice), follows system
@@ -87,6 +97,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="page">
           {children}
           <Footer />
+        </div>
+        {/* Christmas decoration (Dec 2026). Hidden unless the init script has set
+            data-season on <html>; styled in globals.css, "Christmas season". */}
+        <div className="xm-decor" aria-hidden="true">
+          <div className="xm-star">
+            <i className="xm-star-thread" />
+            <i className="xm-star-halo" />
+            <i className="xm-star-img" />
+          </div>
+          <div className="xm-snow" dangerouslySetInnerHTML={{ __html: xmasFlakes }} />
+          <div className="xm-corner" />
         </div>
         <script dangerouslySetInnerHTML={{ __html: themeWire }} />
         {site.analyticsToken && (
