@@ -51,14 +51,22 @@ export const viewport: Viewport = {
  *
  * Christmas skin (Dec 2026): between the SEASON dates the same script also sets
  * `data-season="xmas"`, which turns on the "Christmas season" section of
- * globals.css. Light is then the Christmas card and dark is the star lantern
- * with snow; the plain themes come back by themselves on the end date. Dates
+ * globals.css. Light is then the Christmas card and dark is a snowy night, and
+ * a snowman waves from the right; the plain themes come back by themselves on the end date. Dates
  * are [year, month (0 = January), day] in the visitor's own time zone: on from
  * the start of `from`, off from the start of `until`.
+ *
+ * The snowman's speech bubble follows the date too. The script puts the line in
+ * the CSS variable `--xm-say`, which globals.css prints in the bubble:
+ *   1 to 23 Dec  "17 days to Christmas!" (counts down each day)
+ *   24 Dec       "Christmas is tomorrow!"
+ *   25 Dec       "Merry Christmas!"
+ *   26 to 31 Dec "Happy holidays!"
+ *   1 to 6 Jan   "Happy New Year!"
  */
 const SEASON = { from: [2026, 11, 1], until: [2027, 0, 7] };
 
-const themeInit = `(function(){var r=document.documentElement,s=null;r.classList.add('js');try{s=localStorage.getItem('theme')}catch(e){}var t=s==='dark'||s==='light'?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);r.style.colorScheme=t;try{var d=new Date();if(d>=new Date(${SEASON.from.join(',')})&&d<new Date(${SEASON.until.join(',')}))r.setAttribute('data-season','xmas')}catch(e){}})();`;
+const themeInit = `(function(){var r=document.documentElement,s=null;r.classList.add('js');try{s=localStorage.getItem('theme')}catch(e){}var t=s==='dark'||s==='light'?s:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme',t);r.style.colorScheme=t;try{var d=new Date();if(d>=new Date(${SEASON.from.join(',')})&&d<new Date(${SEASON.until.join(',')})){r.setAttribute('data-season','xmas');var m=d.getMonth(),n=d.getDate();r.style.setProperty('--xm-say','"'+(m===0?'Happy New Year!':n<24?(25-n)+' days to Christmas!':n===24?'Christmas is tomorrow!':n===25?'Merry Christmas!':'Happy holidays!')+'"')}}catch(e){}})();`;
 
 /**
  * After the page: wires the toggle (and persists the choice), follows system
@@ -101,13 +109,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Christmas decoration (Dec 2026). Hidden unless the init script has set
             data-season on <html>; styled in globals.css, "Christmas season". */}
         <div className="xm-decor" aria-hidden="true">
-          <div className="xm-star">
-            <i className="xm-star-thread" />
-            <i className="xm-star-halo" />
-            <i className="xm-star-img" />
-          </div>
           <div className="xm-snow" dangerouslySetInnerHTML={{ __html: xmasFlakes }} />
           <div className="xm-corner" />
+        </div>
+        <div className="xm-buddy" aria-hidden="true">
+          <span className="xm-buddy-say" />
+          <i className="xm-buddy-body" />
+          <i className="xm-buddy-arm" />
         </div>
         <script dangerouslySetInnerHTML={{ __html: themeWire }} />
         {site.analyticsToken && (
