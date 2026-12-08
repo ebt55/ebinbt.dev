@@ -11,8 +11,9 @@ export interface Entry {
   /** Small accent label in the left column, e.g. "Nov 2026". */
   when: string;
   title: string;
-  /** Where the title links: usually the write-up, a /work/<slug>/ page, or the repo. */
-  href: string;
+  /** Where the title links: usually the write-up, a /work/<slug>/ page, or the repo.
+   *  Leave it out when nothing is public yet; the title is then plain text. */
+  href?: string;
   /** Small muted line under the title, e.g. "Apart Research · hackathon · top 10% of 179". */
   context?: string;
   /** One or two sentences. Inline markdown. */

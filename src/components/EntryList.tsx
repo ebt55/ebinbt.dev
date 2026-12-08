@@ -8,7 +8,7 @@ function EntryItem({ entry }: { entry: Entry }) {
       <p className="entry-when">{entry.when}</p>
       <div className="entry-body">
         <h3 className="entry-title">
-          <a href={entry.href}>{entry.title}</a>
+          {entry.href ? <a href={entry.href}>{entry.title}</a> : entry.title}
         </h3>
         {entry.context && <p className="entry-context">{entry.context}</p>}
         <p className="entry-summary" dangerouslySetInnerHTML={{ __html: inline(entry.summary) }} />

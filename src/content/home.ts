@@ -7,6 +7,7 @@
 // Copy rules (10 Nov 2026): every claim here was checked against the repo's
 // raw data in project-audit-2026-11-10/ (24 Nov 2026 changes: resume-site-review-2026-11-24/;
 // 3 Dec 2026: One Query Away placement, from Apart's results email of 1 Dec 2026;
+// 8 Dec 2026: SUBVERT-SL5 added, wording from the recount in rerank-2026-12-08/ (repo private, so no links);
 // the two entries added on 16 Nov 2026:
 // "nov 16th rerank and job decision/01-FABLE-RANKING.md"). Titles say what the
 // project asks or does. Summaries are two or three plain sentences: what I did, what came
@@ -22,7 +23,7 @@ export const home: Home = {
     photo: '/me.jpg',
     photoAlt: 'Ebin Babu Thomas',
     intro: [
-      'I am an AI engineer in Kerala, India. I run experiments on how AI agents behave: when they break rules, how that spreads, and whether the monitors that watch them get it right. The code and data for each one are public.',
+      'I am an AI engineer in Kerala, India. I run experiments on how AI agents behave: when they break rules, how that spreads, and whether the monitors that watch them get it right. The code and data for each one are public, apart from [SUBVERT-SL5](#subvert-sl5), the newest.',
       'Before this I spent three and a half years at Zackriya Solutions, building LLM, search and backend systems for startups. Since March 2026 I have worked on my own, mostly through [Apart Research](https://apartresearch.com) sprints. I also build software, such as [Diarist](https://diarist.dev), a meeting transcriber that runs on your own PC.',
       'I am looking for a research engineer role at an AI safety organisation, or an AI engineer role on a team building with LLMs and agents. Remote or on-site.',
     ],
@@ -33,11 +34,15 @@ export const home: Home = {
       { label: 'GitHub', href: 'https://github.com/ebt55' },
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ebinbt' },
     ],
-    updated: '2026-12-03',
+    updated: '2026-12-08',
   },
 
   updatesShown: 4,
   updates: [
+    {
+      when: 'Dec 2026',
+      text: 'Took part in Apart Research’s SL5 Threat Intelligence and Threat Modelling sprint with [SUBVERT-SL5](#subvert-sl5), a test of whether a forged footnote can make AI security reviewers clear a flaw.',
+    },
     {
       when: 'Dec 2026',
       text: '[One Query Away](#one-query-away) placed in the top 10% of 437 submissions at Apart Research’s Swarm Alignment Hackathon.',
@@ -141,6 +146,15 @@ export const home: Home = {
           { label: 'report', href: gh('one-query-away', '/blob/main/paper/e1-submission-final.pdf') },
           { label: 'code and data', href: gh('one-query-away') },
         ],
+      },
+      {
+        slug: 'subvert-sl5',
+        when: 'Dec 2026',
+        title: 'Can a forged footnote make AI security reviewers clear a flaw they should catch?',
+        context: 'SUBVERT-SL5 · Apart Research SL5 Threat Intelligence and Threat Modelling sprint · repo private for now',
+        summary:
+          'I built 48 made-up designs of high-security facilities for AI model weights, each with one flaw a script can check, and had AI models review them against a threat report. A forged waiver footnote in the report, naming the flawed component, made honest Gemini 3.1 Pro and Gemma reviewers clear that flaw on all 23 valid runs and on 38 of 48 (none, and under a fifth, without it). 60 of 61 hijacked reports quoted the footnote, so checking quotes against a clean copy of the report caught them. Each design has one flaw, and 15 of those 61 reports still rejected the design.',
+        links: [],
       },
       {
         slug: 'whose-voice',
